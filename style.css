@@ -1,0 +1,653 @@
+:root {
+    --gold: #d6ad50;
+    --light-gold: #ffe5a0;
+    --black: #050505;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: 'Poppins', sans-serif;
+    background-color: #050505;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    overflow-x: hidden;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: rgba(0,0,0,.57);
+}
+
+/* MAIN */
+
+.main-container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: 15px 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BRAND LOGO */
+
+.brand-section {
+    text-align: center;
+    margin-bottom: 23px;
+}
+
+.logo-frame {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 10px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(214,173,80,.3);
+}
+
+.logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
+}
+
+.brand-section h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(32px, 5vw, 49px);
+    font-weight: 800;
+    letter-spacing: 4px;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    color: var(--light-gold);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    margin-top: 5px;
+}
+
+.gold-line {
+    width: 145px;
+    height: 1px;
+    margin: 13px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.tagline {
+    font-size: 10px;
+    color: #e6d7b6;
+    letter-spacing: 2px;
+}
+
+/* SOCIAL BUTTONS */
+
+.social-section {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.social-link {
+    width: 100%;
+    min-height: 61px;
+    padding: 8px 17px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+    background: rgba(5,5,5,.82);
+    border: 1px solid rgba(214,173,80,.65);
+    border-radius: 13px;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    transition: .25s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--light-gold);
+    background: rgba(24,19,10,.95);
+    box-shadow: 0 0 17px rgba(214,173,80,.18);
+}
+
+/* FIXED ICON SIZE */
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    flex: 0 0 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(255,255,255,.045);
+    font-size: 24px;
+}
+
+/* ALL WEBSITE LOGOS */
+
+.social-icon img {
+    display: block;
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    min-height: 25px;
+    max-width: 25px;
+    max-height: 25px;
+    object-fit: contain;
+    object-position: center;
+    flex: 0 0 25px;
+    border-radius: 4px;
+}
+
+.social-icon i {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* INSTAGRAM */
+
+.instagram-icon i {
+    background: linear-gradient(
+        45deg,
+        #feda75 0%,
+        #fa7e1e 25%,
+        #d62976 50%,
+        #962fbf 75%,
+        #4f5bd5 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* WHATSAPP OFFICIAL STYLE */
+
+.whatsapp-icon {
+    color: #25D366;
+    text-shadow: none;
+}
+
+.whatsapp-icon i {
+    color: #25D366;
+    background: none;
+    -webkit-text-fill-color: #25D366;
+    font-size: 26px;
+    line-height: 1;
+    text-shadow: none;
+    font-weight: 400;
+}
+
+/* TIKTOK */
+
+.tiktok-icon {
+    color: white;
+    text-shadow:
+        -2px -1px 0 #25F4EE,
+        2px 1px 0 #FE2C55;
+}
+
+/* LINK TEXT */
+
+.social-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* PROFILE PHOTO (Right side of social link) */
+
+.link-profile-photo {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    background: #222;
+    border: 1px solid rgba(214,173,80,.65);
+    display: block;
+}
+
+.arrow {
+    flex-shrink: 0;
+    font-size: 21px;
+    color: var(--light-gold);
+}
+
+/* CUSTOM SECTIONS */
+
+.custom-section {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    margin: 12px auto;
+    padding: 17px;
+    background: rgba(5,5,5,.82);
+    border: 1px solid rgba(214,173,80,.65);
+    border-radius: 13px;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+}
+
+.custom-section h2 {
+    color: var(--light-gold);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.custom-section p {
+    color: #e6d7b6;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.custom-section .social-link {
+    margin-top: 10px;
+    min-height: 50px;
+}
+
+/* CUSTOM SECTION LOGOS */
+
+.custom-section .social-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    flex: 0 0 40px;
+    overflow: hidden;
+}
+
+.custom-section .social-icon img {
+    display: block;
+    width: 25px;
+    height: 25px;
+    max-width: 25px;
+    max-height: 25px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* CONTACT BUTTON */
+
+.contact-button {
+    width: 100%;
+    max-width: 280px;
+    margin-top: 20px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(120deg,#ffe8a5,#d6ad50,#a97719);
+    color: #080808;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .25s ease;
+    box-shadow: 0 0 18px rgba(214,173,80,.25);
+}
+
+.contact-button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(255,210,100,.4);
+}
+
+.contact-button span {
+    margin-left: 8px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 18px;
+    color: #d7c59d;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+/* CONTACT POPUP */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0,0,0,.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: .3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.contact-modal {
+    position: relative;
+    width: 100%;
+    max-width: 410px;
+    padding: 32px 20px 22px;
+    background: linear-gradient(145deg,rgba(25,21,13,.98),rgba(3,3,3,.99));
+    border: 1px solid var(--gold);
+    border-radius: 17px;
+    box-shadow: 0 0 30px rgba(214,173,80,.2);
+    transform: translateY(15px);
+    transition: .3s ease;
+}
+
+.modal-overlay.active .contact-modal {
+    transform: translateY(0);
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 31px;
+    height: 31px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--light-gold);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-small-title {
+    text-align: center;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.contact-modal h2 {
+    margin-top: 6px;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+}
+
+.modal-line {
+    width: 80px;
+    height: 2px;
+    margin: 13px auto 20px;
+    background: var(--gold);
+}
+
+/* CONTACT ROWS */
+
+.team-contact {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px;
+    margin-bottom: 10px;
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(214,173,80,.55);
+    border-radius: 11px;
+    background: rgba(255,255,255,.035);
+    transition: .2s ease;
+}
+
+.team-contact:hover {
+    background: rgba(214,173,80,.12);
+}
+
+.team-logo {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: white;
+}
+
+.team-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.team-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.team-details strong {
+    color: var(--light-gold);
+    font-size: 13px;
+}
+
+.team-details small {
+    font-size: 11px;
+    color: #eee;
+}
+
+.contact-whatsapp {
+    color: #25D366;
+    font-size: 23px;
+}
+
+.contact-arrow {
+    color: var(--light-gold);
+    font-size: 19px;
+}
+
+.modal-footer {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .main-container {
+        padding: 15px 18px;
+    }
+
+    .brand-section {
+        margin-bottom: 25px;
+    }
+
+    .logo-frame {
+        width: 86px;
+        height: 86px;
+    }
+
+    .brand-section h1 {
+        font-size: clamp(29px, 8vw, 39px);
+        letter-spacing: 2px;
+    }
+
+    .brand-subtitle {
+        font-size: 13px;
+        letter-spacing: 5px;
+    }
+
+    .tagline {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .social-section {
+        max-width: 390px;
+        gap: 10px;
+    }
+
+    .social-link {
+        min-height: 57px;
+        padding: 7px 12px;
+    }
+
+    .social-icon {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        min-height: 37px;
+        flex-basis: 37px;
+        font-size: 23px;
+    }
+
+    .social-icon img {
+        width: 24px;
+        height: 24px;
+        max-width: 24px;
+        max-height: 24px;
+    }
+
+    .link-profile-photo {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        min-height: 30px;
+        flex-basis: 30px;
+    }
+
+    .social-name {
+        font-size: 13px;
+    }
+
+    .contact-button {
+        max-width: 250px;
+        padding: 13px;
+        font-size: 12px;
+    }
+
+    footer {
+        margin-top: 14px;
+    }
+
+    .custom-section {
+        max-width: 390px;
+        padding: 14px;
+    }
+
+    .custom-section h2 {
+        font-size: 13px;
+    }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 650px) {
+
+    .main-container {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .brand-section {
+        margin-bottom: 12px;
+    }
+
+    .logo-frame {
+        width: 65px;
+        height: 65px;
+        margin-bottom: 5px;
+    }
+
+    .brand-section h1 {
+        font-size: 30px;
+    }
+
+    .brand-subtitle {
+        font-size: 11px;
+    }
+
+    .gold-line {
+        margin: 7px auto;
+    }
+
+    .social-link {
+        min-height: 49px;
+    }
+
+    .social-icon {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        min-height: 32px;
+        flex-basis: 32px;
+    }
+
+    .social-icon img {
+        width: 22px;
+        height: 22px;
+        max-width: 22px;
+        max-height: 22px;
+    }
+
+    .link-profile-photo {
+        width: 27px;
+        height: 27px;
+        min-width: 27px;
+        min-height: 27px;
+        flex-basis: 27px;
+    }
+
+    .contact-button {
+        margin-top: 12px;
+        padding: 11px;
+    }
+
+    footer {
+        margin-top: 10px;
+    }
+}

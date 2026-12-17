@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2GETHER Website Editor</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#090909;color:white;min-height:100vh}
+header{background:#141414;border-bottom:1px solid #66512c;padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:900;letter-spacing:1px}
+.brand span{color:#d6ad50}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+.heading h1{font-size:23px}
+.heading p{font-size:12px;color:#999;margin-top:6px}
+.panel{background:#141414;border:1px solid #393020;border-radius:11px;padding:22px;margin-bottom:17px}
+.panel h2{color:#ffe5a0;font-size:16px;margin-bottom:18px}
+.field{margin-bottom:16px}
+label{display:block;color:#d7c59d;font-size:12px;margin-bottom:8px}
+input,select,textarea{width:100%;padding:12px;background:#090909;border:1px solid #39332a;color:white;border-radius:6px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#d6ad50}
+textarea{resize:vertical;min-height:70px}
+.edit-row{display:grid;grid-template-columns:1fr 1.5fr 120px 80px;gap:9px;margin-bottom:11px}
+.contact-row{display:grid;grid-template-columns:1fr 1fr 80px;gap:9px;margin-bottom:11px}
+.section-row{padding:16px;border:1px solid #393020;border-radius:8px;margin-bottom:13px}
+.section-row h3{font-size:13px;color:#d6ad50;margin-bottom:12px}
+.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{cursor:pointer}
+.add-button{background:#292315;color:#ffe5a0;border:1px solid #92743c;padding:10px 14px;border-radius:6px;margin-top:7px}
+.remove-row{background:#351515;color:#ffaaaa;border:1px solid #813333;padding:11px 8px;border-radius:6px}
+.save-button{width:100%;padding:16px;background:linear-gradient(120deg,#ffe5a0,#d6ad50,#a97719);border:0;border-radius:8px;font-weight:900;font-size:14px}
+.logout button{background:transparent;color:#ffe5a0;border:1px solid #92743c;padding:9px 13px;border-radius:6px}
+.flash{padding:12px;background:#302719;color:#ffe5a0;margin-bottom:14px;border-radius:6px}
+.preview{width:90px;height:70px;object-fit:contain;background:#222;margin-top:9px;border:1px solid #9c7835;border-radius:7px}
+.preview.bg{width:170px;height:90px;object-fit:cover}
+.hint{font-size:11px;color:#888;margin-top:7px}
+.detect-result{font-size:11px;color:#d6ad50;margin-top:5px}
+
+.profile-photo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 7px;
+    padding: 9px;
+    background: #0f0f0f;
+    border: 1px dashed #4a3d22;
+    border-radius: 6px;
+}
+.profile-photo-row label {
+    margin: 0;
+    font-size: 11px;
+    color: #b8a06a;
+    flex: 1;
+}
+.profile-photo-row input[type="file"] {
+    padding: 7px;
+    font-size: 11px;
+    flex: 2;
+}
+.profile-photo-preview {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #222;
+    border: 1px solid #92743c;
+    flex-shrink: 0;
+}
+.profile-photo-preview.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: #666;
+}
+.auto-detected-badge {
+    font-size: 9px;
+    color: #25D366;
+    background: #1a2a1a;
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid #2a4a2a;
+    margin-left: 5px;
+}
+
+@media(max-width:650px){
+.container{margin-top:20px}
+.panel{padding:15px}
+.edit-row,.contact-row,.section-grid{grid-template-columns:1fr}
+.heading h1{font-size:18px}
+.profile-photo-row { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="brand">2GETHER <span>EDITOR</span></div>
+    <form class="logout" method="POST" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">LOG OUT</button>
+    </form>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <div>
+            <h1>Website Control Center</h1>
+            <p>Manage and publish your public website.</p>
+        </div>
+        <span style="color:#ffe5a0;font-size:11px">OWNER ACCESS</span>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('save') }}" enctype="multipart/form-data">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <section class="panel">
+            <h2>01 — Website Information</h2>
+            <div class="field">
+                <label>Website Title</label>
+                <input name="site_title" value="{{ settings.site_title }}" maxlength="80" required>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>02 — Logo & Background</h2>
+
+            <div class="field">
+                <label>Change Logo</label>
+                <input type="file" name="logo_file" accept=".png,.jpg,.jpeg,.webp" data-image-preview="logoPreview">
+                <img id="logoPreview" class="preview" src="{{ url_for('static', filename=settings.logo) }}?v={{ settings.logo }}" alt="Logo">
+            </div>
+
+            <div class="field">
+                <label>Change Background</label>
+                <input type="file" name="background_file" accept=".png,.jpg,.jpeg,.webp" data-image-preview="backgroundPreview">
+                <img id="backgroundPreview" class="preview bg" src="{{ url_for('static', filename=settings.background) }}?v={{ settings.background }}" alt="Background">
+            </div>
+
+            <p class="hint">PNG, JPG, JPEG, WEBP — maximum 5 MB.</p>
+        </section>
+
+        <section class="panel">
+            <h2>03 — Social Media Links</h2>
+
+            <div id="socialRows">
+                {% for social in settings.social_links %}
+                <div class="edit-row">
+                    <input name="social_name[]" value="{{ social.name }}" placeholder="Platform name">
+                    <input name="social_url[]" type="url" value="{{ social.url }}" placeholder="Paste link here">
+                    <span class="detect-result">{{ social.type | title }}</span>
+                    <button type="button" class="remove-row">Remove</button>
+
+                    <input type="hidden" name="social_existing_photo[]" value="{{ social.get('profile_photo', '') }}">
+
+                    <div class="profile-photo-row" style="grid-column: 1 / -1;">
+                        <label>
+                            Profile Photo
+                            {% if social.get('profile_photo') %}
+                                {% if social.get('profile_photo', '').startswith('http') %}
+                                    <span class="auto-detected-badge">AUTO</span>
+                                {% else %}
+                                    <span class="auto-detected-badge">SAVED</span>
+                                {% endif %}
+                            {% endif %}
+                        </label>
+
+                        {% if social.get('profile_photo') %}
+                            <img class="profile-photo-preview"
+                                 src="{{ social.profile_photo if social.profile_photo.startswith('http') else url_for('static', filename=social.profile_photo) }}?v={{ social.profile_photo }}"
+                                 alt="">
+                        {% else %}
+                            <div class="profile-photo-preview empty">NONE</div>
+                        {% endif %}
+
+                        <input type="file"
+                               name="social_photo_{{ loop.index0 }}"
+                               accept=".png,.jpg,.jpeg,.webp"
+                               data-profile-preview="profilePreview{{ loop.index0 }}">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="button" class="add-button" id="addSocial">+ ADD LINK</button>
+            <p class="hint">Paste a link. Supported platforms will be detected automatically. Profile photo auto-fetches for YouTube/GitHub; others can be uploaded manually.</p>
+        </section>
+
+        <section class="panel">
+            <h2>04 — Contact Us</h2>
+
+            <div id="contactRows">
+                {% for contact in settings.contacts %}
+                <div class="contact-row">
+                    <input name="contact_name[]" value="{{ contact.name }}" placeholder="Contact name">
+                    <input name="contact_number[]" value="{{ contact.number }}" placeholder="+923001234567">
+                    <button type="button" class="remove-row">Remove</button>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="button" class="add-button" id="addContact">+ ADD CONTACT</button>
+        </section>
+
+        <section class="panel">
+            <h2>05 — Dynamic Website Sections</h2>
+            <p class="hint" style="margin-bottom:16px">
+                Add new content sections and choose exactly where they appear on the public website.
+            </p>
+
+            <div id="sectionRows">
+
+                {% for section in settings.sections %}
+                <div class="section-row">
+
+                    <h3>WEBSITE SECTION</h3>
+
+                    <div class="section-grid">
+
+                        <div class="field">
+                            <label>Section Heading</label>
+                            <input name="section_title[]" value="{{ section.title }}" placeholder="Example: Tournament Registration" maxlength="80">
+                        </div>
+
+                        <div class="field">
+                            <label>Section Link (optional)</label>
+                            <input name="section_url[]" type="url" value="{{ section.url }}" placeholder="Paste website link">
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+                        <label>Description</label>
+                        <textarea name="section_description[]" maxlength="500" placeholder="Write section details">{{ section.description }}</textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Where should this section appear?</label>
+                        <select name="section_position[]">
+                            <option value="before_social" {% if section.position == 'before_social' %}selected{% endif %}>Above social links</option>
+                            <option value="after_social" {% if section.position == 'after_social' %}selected{% endif %}>Below social links</option>
+                            <option value="before_contact" {% if section.position == 'before_contact' %}selected{% endif %}>Above Contact Us</option>
+                            <option value="after_contact" {% if section.position == 'after_contact' %}selected{% endif %}>Below Contact Us</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="remove-row">Delete Section</button>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <button type="button" class="add-button" id="addSection">+ ADD NEW SECTION</button>
+        </section>
+
+        <button type="submit" class="save-button">SAVE & PUBLISH WEBSITE</button>
+
+        <p class="hint" style="text-align:center;margin:15px 0 25px">
+            Changes will appear on your public website after saving.
+        </p>
+
+    </form>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Access | 2GETHER</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(circle at top right,#35250d,#080808 55%);display:grid;place-items:center;color:white;padding:20px}
+.card{width:100%;max-width:410px;background:#141414;border:1px solid #9d7937;border-radius:16px;padding:32px;box-shadow:0 15px 50px #000}
+.brand{text-align:center;font-size:25px;font-weight:900;letter-spacing:2px;margin-bottom:8px}
+.brand span{color:#d6ad50}
+.subtitle{text-align:center;color:#d6ad50;font-size:10px;letter-spacing:4px;margin-bottom:32px}
+h2{text-align:center;font-size:22px;margin-bottom:9px}
+p.desc{text-align:center;color:#999;font-size:13px;margin-bottom:25px;line-height:1.6}
+label{display:block;font-size:12px;color:#d9c99f;margin:15px 0 8px}
+input{width:100%;padding:13px;background:#090909;border:1px solid #38332a;border-radius:7px;color:white;outline:none}
+input:focus{border-color:#d6ad50}
+button{width:100%;padding:14px;margin-top:23px;background:linear-gradient(120deg,#ffe5a0,#d6ad50,#a97719);border:0;border-radius:7px;font-weight:800;cursor:pointer}
+.flash{padding:11px;margin-bottom:12px;border-radius:6px;font-size:12px;background:#30251a;color:#ffe5a0}
+.note{font-size:11px;color:#888;text-align:center;margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card">
+
+    <div class="brand">2GETHER <span>LINK HUB</span></div>
+    <div class="subtitle">OWNER CONTROL CENTER</div>
+
+    {% if setup_mode %}
+        <h2>Create Owner Account</h2>
+        <p class="desc">Create your private administrator account for the first time.</p>
+    {% else %}
+        <h2>Welcome Back</h2>
+        <p class="desc">Sign in to manage your website.</p>
+    {% endif %}
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('admin_login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Owner Username</label>
+        <input name="username" required minlength="3" maxlength="40"
+               autocomplete="username" placeholder="Enter username">
+
+        <label>Password</label>
+        <input type="password" name="password" required minlength="12"
+               autocomplete="{% if setup_mode %}new-password{% else %}current-password{% endif %}"
+               placeholder="Minimum 12 characters">
+
+        <button type="submit">
+            {% if setup_mode %}CREATE OWNER ACCOUNT{% else %}SECURE LOGIN{% endif %}
+        </button>
+    </form>
+
+    <div class="note">
+        PRIVATE ADMIN ACCESS<br>
+        © 2026 2GETHER TDM TOURS
+    </div>
+
+</div>
+</body>
+</html>

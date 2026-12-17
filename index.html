@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080706">
+
+    <title>{{ settings.site_title }}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body style="background-image: url('{{ url_for('static', filename=settings.background) }}?v={{ settings.background }}');">
+
+<div class="background-overlay"></div>
+
+<main class="main-container">
+
+    <section class="brand-section">
+        <div class="logo-frame">
+            <img src="{{ url_for('static', filename=settings.logo) }}?v={{ settings.logo }}" alt="2GETHER Logo">
+        </div>
+
+        <h1>2GETHER</h1>
+        <p class="brand-subtitle">TDM TOURS</p>
+        <div class="gold-line"></div>
+
+        <p class="tagline">
+            ONE TEAM. ONE DREAM. ONE DESTINATION.
+        </p>
+    </section>
+
+    {% macro render_custom_sections(position) %}
+        {% for section in settings.get('sections', []) %}
+            {% if section.get('position', 'after_social') == position %}
+                <section class="custom-section">
+
+                    {% if section.get('title') %}
+                        <h2>{{ section.title }}</h2>
+                    {% endif %}
+
+                    {% if section.get('description') %}
+                        <p>{{ section.description }}</p>
+                    {% endif %}
+
+                    {% if section.get('url') %}
+                        <a class="social-link"
+                           href="{{ section.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            <span class="social-icon">
+                                {% if section.get('logo_url') %}
+                                    <img src="{{ section.logo_url }}"
+                                         alt=""
+                                         loading="lazy"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                                    <i class="fa-solid fa-link" style="display:none;"></i>
+                                {% else %}
+                                    <i class="fa-solid fa-link"></i>
+                                {% endif %}
+                            </span>
+
+                            <span class="social-name">
+                                {{ section.get('link_name') or section.title or 'Visit Link' }}
+                            </span>
+
+                            {% if section.get('profile_photo') %}
+                                <img class="link-profile-photo"
+                                     src="{{ section.profile_photo if section.profile_photo.startswith('http') else url_for('static', filename=section.profile_photo) }}?v={{ section.profile_photo }}"
+                                     alt=""
+                                     loading="lazy"
+                                     onerror="this.style.display='none';">
+                            {% endif %}
+
+                            <span class="arrow">↗</span>
+                        </a>
+                    {% endif %}
+
+                </section>
+            {% endif %}
+        {% endfor %}
+    {% endmacro %}
+
+    {{ render_custom_sections('before_social') }}
+
+    <section class="social-section">
+
+        {% for social in settings.get('social_links', []) %}
+
+            <a class="social-link {{ social.get('type', 'website') }}"
+               href="{{ social.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <span class="social-icon {{ social.get('type', 'website') }}-icon">
+
+                    {% if social.get('logo_url') %}
+                        <img src="{{ social.logo_url }}"
+                             alt=""
+                             loading="lazy"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+
+                        <i class="fa-solid fa-globe" style="display:none;"></i>
+
+                    {% elif social.type == "whatsapp" %}
+                        <i class="fa-brands fa-whatsapp"></i>
+                    {% elif social.type == "instagram" %}
+                        <i class="fa-brands fa-instagram"></i>
+                    {% elif social.type == "tiktok" %}
+                        <i class="fa-brands fa-tiktok"></i>
+                    {% elif social.type == "youtube" %}
+                        <i class="fa-brands fa-youtube"></i>
+                    {% elif social.type == "facebook" %}
+                        <i class="fa-brands fa-facebook"></i>
+                    {% elif social.type == "discord" %}
+                        <i class="fa-brands fa-discord"></i>
+                    {% elif social.type == "telegram" %}
+                        <i class="fa-brands fa-telegram"></i>
+                    {% elif social.type == "x" %}
+                        <i class="fa-brands fa-x-twitter"></i>
+                    {% elif social.type == "twitch" %}
+                        <i class="fa-brands fa-twitch"></i>
+                    {% elif social.type == "linkedin" %}
+                        <i class="fa-brands fa-linkedin"></i>
+                    {% elif social.type == "snapchat" %}
+                        <i class="fa-brands fa-snapchat"></i>
+                    {% else %}
+                        <i class="fa-solid fa-globe"></i>
+                    {% endif %}
+
+                </span>
+
+                <span class="social-name">{{ social.name }}</span>
+
+                {% if social.get('profile_photo') %}
+                    <img class="link-profile-photo"
+                         src="{{ social.profile_photo if social.profile_photo.startswith('http') else url_for('static', filename=social.profile_photo) }}?v={{ social.profile_photo }}"
+                         alt=""
+                         loading="lazy"
+                         onerror="this.style.display='none';">
+                {% endif %}
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+        {% endfor %}
+
+    </section>
+
+    {{ render_custom_sections('after_social') }}
+
+    {{ render_custom_sections('before_contact') }}
+
+    <button class="contact-button" id="openContact" type="button">
+        CONTACT US <span>↗</span>
+    </button>
+
+    {{ render_custom_sections('after_contact') }}
+
+    <footer>
+        © 2026 {{ settings.site_title }}
+    </footer>
+
+</main>
+
+<div class="modal-overlay" id="contactModal">
+
+    <div class="contact-modal">
+
+        <button class="close-button"
+                id="closeContact"
+                type="button"
+                aria-label="Close popup">
+            &times;
+        </button>
+
+        <p class="modal-small-title">GET IN TOUCH</p>
+        <h2>CONTACT US</h2>
+        <div class="modal-line"></div>
+
+        {% for contact in settings.get('contacts', []) %}
+
+            <a class="team-contact"
+               href="https://wa.me/{{ contact.number | replace('+', '') | replace(' ', '') }}"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <span class="team-logo">
+                    <img src="{{ url_for('static', filename=settings.logo) }}?v={{ settings.logo }}" alt="">
+                </span>
+
+                <span class="team-details">
+                    <strong>{{ contact.name }}</strong>
+                    <small>{{ contact.number }}</small>
+                </span>
+
+                <i class="fa-brands fa-whatsapp contact-whatsapp"></i>
+                <span class="contact-arrow">↗</span>
+
+            </a>
+
+        {% endfor %}
+
+        <p class="modal-footer">WE ARE READY TO CONNECT</p>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
